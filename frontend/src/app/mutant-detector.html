@@ -1,0 +1,23 @@
+<div class="detector-card">
+
+  <h2 class="title">Prueba Técnica Paula</h2>
+  <h2 class="title">DETECTOR MUTANTE</h2>
+
+  <button class="sample-btn" (click)="setSample()">📌 Cargar dummy</button>
+
+  <textarea
+    [(ngModel)]="dnaInput"
+    (input)="onInput()"
+    placeholder="Ingrese secuencias ADN, una por línea (solo A,T,C,G)">
+  </textarea>
+
+  <button class="verify-btn" [class.loading]="loading" (click)="checkDNA()">
+    🔍 Verificar ADN
+  </button>
+
+  <div *ngIf="result !== null || loading"
+       [ngClass]="['result-box', resultClass || '']">
+    {{ loading ? "⏳ Analizando..." : result }}
+  </div>
+
+</div>
